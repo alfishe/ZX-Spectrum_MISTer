@@ -23,8 +23,8 @@ set_multicycle_path -to   {emu|savestate_dev|stop|opc[*]} -setup 2
 set_multicycle_path -to   {emu|savestate_dev|stop|opc[*]} -hold 1
 
 # The CE is only active in every 2 clocks, so allow 2 clock cycles
-set_multicycle_path -from {emu|tape|*} -setup 2
-set_multicycle_path -from {emu|tape|*} -hold 1
+set_multicycle_path -from {emu|tape|tape|* emu|tape|tape_ready emu|tape|tape_mode_reg[*]} -to {emu|tape|tape|*} -setup 2
+set_multicycle_path -from {emu|tape|tape|* emu|tape|tape_ready emu|tape|tape_mode_reg[*]} -to {emu|tape|tape|*} -hold 1
 
 set_multicycle_path -from {emu|wd1793|sbuf|*} -setup 2
 set_multicycle_path -from {emu|wd1793|sbuf|*} -hold 1
@@ -79,6 +79,7 @@ set_false_path -from {emu|kbd|Fn*}
 set_false_path -from {emu|kbd|mod*}
 set_false_path -from {emu|plus3}
 set_false_path -from {emu|zx48}
+set_false_path -from {emu|new_vmode}
 set_false_path -from {emu|p1024}
 set_false_path -from {emu|pf1024}
 set_false_path -from {emu|hps_io|status[*]}
